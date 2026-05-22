@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIITDM Kurnool - 5G Core Network Manager</title>
+    <meta name="description" content="Monitor, manage and optimize your 5G Core network in real-time">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">
+                    <img src="/static/images/iiitdm_logo.png" alt="IIITDM" onerror="this.outerHTML='<span style=font-weight:800;font-size:16px;color:#1a3bc2>IIITDM</span>'">
+                </div>
+                <div class="sidebar-brand-text">
+                    <h1>IIITDM KURNOOL</h1>
+                    <p>5G Core Network Manager</p>
+                </div>
+            </div>
+            <nav class="sidebar-nav" id="sidebarNav">
+                <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                    <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="network-functions" id="nav-network-functions">
+                    <span class="nav-icon">🔗</span><span class="nav-label">Network Functions</span>
+                </a>
+                <a href="#" class="nav-item" data-page="subscribers" id="nav-subscribers">
+                    <span class="nav-icon">👥</span><span class="nav-label">Subscribers</span>
+                </a>
+                <a href="#" class="nav-item" data-page="sessions" id="nav-sessions">
+                    <span class="nav-icon">📡</span><span class="nav-label">Data Sessions</span>
+                </a>
+                <a href="#" class="nav-item" data-page="logs" id="nav-logs">
+                    <span class="nav-icon">📋</span><span class="nav-label">Logs</span>
+                </a>
+                <a href="#" class="nav-item" data-page="alarms" id="nav-alarms">
+                    <span class="nav-icon">🔔</span><span class="nav-label">Alarms</span>
+                    <span class="nav-badge" id="alarmBadge">8</span>
+                </a>
+                <a href="#" class="nav-item" data-page="metrics" id="nav-metrics">
+                    <span class="nav-icon">📊</span><span class="nav-label">System Metrics</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings" id="nav-settings">
+                    <span class="nav-icon">⚙️</span><span class="nav-label">Settings</span>
+                </a>
+                <a href="#" class="nav-item" data-page="about" id="nav-about">
+                    <span class="nav-icon">ℹ️</span><span class="nav-label">About</span>
+                </a>
+            </nav>
+            <div class="sidebar-status">
+                <div class="status-indicator">
+                    <span class="status-dot green"></span>
+                    <div>
+                        <span class="status-label">System Status</span>
+                        <span class="status-value" id="sidebarStatus">Healthy</span>
+                    </div>
+                </div>
+                <span class="status-sub">All systems operational</span>
+                <svg class="status-wave" viewBox="0 0 120 30" fill="none"><path d="M0,15 Q10,5 20,15 Q30,25 40,15 Q50,5 60,15 Q70,25 80,15 Q90,5 100,15 Q110,25 120,15" stroke="#16a34a" stroke-width="2" fill="none" opacity="0.5"/></svg>
+            </div>
+            <div class="sidebar-tower" style="margin-top: auto; padding: 0;">
+                <img src="/static/images/dashboardsidesection.jpeg" style="width: 100%; display: block;" alt="5G Tower" onerror="this.style.display='none'">
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar" id="topbar">
+                <div class="topbar-left">
+                    <div class="topbar-logos">
+                        <img src="/static/images/iiitdm_logo.png" alt="IIITDM" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #e5e7eb;" onerror="this.style.display='none'">
+                        <img src="/static/images/logo2.png" alt="Logo" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #e5e7eb;" onerror="this.style.display='none'">
+                    </div>
+                    <div class="topbar-title-group">
+                        <h1 class="topbar-title" id="pageTitle">Dashboard</h1>
+                        <p class="topbar-subtitle" id="pageSubtitle">Monitor and manage your 5G Core network.</p>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-ip-badge" id="ipBadge">
+                        <span class="ip-icon">🖥️</span>
+                        <div class="ip-info">
+                            <span class="ip-addr" id="ipAddr">127.0.0.1</span>
+                            <span class="ip-loc"><span class="ip-dot green"></span>India</span>
+                        </div>
+                        <span class="ip-status"><span class="ip-dot green"></span>UP</span>
+                    </div>
+                    <div class="topbar-search">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search anything..." id="globalSearch">
+                        <span class="search-shortcut">⌘K</span>
+                    </div>
+                    <button class="topbar-icon-btn" id="notifBtn" title="Notifications">
+                        🔔<span class="notif-badge" id="notifBadge">3</span>
+                    </button>
+                    <button class="topbar-icon-btn" title="Settings" onclick="navigateTo('settings')">⚙️</button>
+                    <div class="topbar-user" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Admin</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                        <span class="user-dropdown">▾</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Container -->
+            <div class="page-container" id="pageContainer">
+                <!-- Dashboard -->
+                <div class="page" id="page-dashboard"></div>
+                <!-- Network Functions -->
+                <div class="page" id="page-network-functions" style="display:none"></div>
+                <!-- Subscribers -->
+                <div class="page" id="page-subscribers" style="display:none"></div>
+                <!-- Data Sessions -->
+                <div class="page" id="page-sessions" style="display:none"></div>
+                <!-- Logs -->
+                <div class="page" id="page-logs" style="display:none"></div>
+                <!-- Alarms -->
+                <div class="page" id="page-alarms" style="display:none"></div>
+                <!-- System Metrics -->
+                <div class="page" id="page-metrics" style="display:none"></div>
+                <!-- Settings -->
+                <div class="page" id="page-settings" style="display:none"></div>
+                <!-- About -->
+                <div class="page" id="page-about" style="display:none"></div>
+            </div>
+
+            <footer class="main-footer">© 2026 IIITDM Kurnool. All rights reserved.</footer>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+    <script src="/static/js/network_functions.js"></script>
+    <script src="/static/js/subscribers.js"></script>
+    <script src="/static/js/sessions.js"></script>
+    <script src="/static/js/logs.js"></script>
+    <script src="/static/js/alarms.js"></script>
+    <script src="/static/js/metrics.js"></script>
+    <script src="/static/js/settings.js"></script>
+    <script src="/static/js/about.js"></script>
+</body>
+</html>

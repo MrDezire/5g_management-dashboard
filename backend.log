@@ -1,0 +1,43 @@
+/home/lab/5g_gui/app.py:2: EventletDeprecationWarning: 
+Eventlet is deprecated. It is currently being maintained in bugfix mode, and
+we strongly recommend against using it for new projects.
+
+If you are already using Eventlet, we recommend migrating to a different
+framework.  For more detail see
+https://eventlet.readthedocs.io/en/latest/asyncio/migration.html
+
+  import eventlet
+/home/lab/5g_gui/app.py:98: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "created_at": datetime.utcnow().isoformat()
+[DB] Master Admin seeded successfully.
+[DB] Removed credentials.json after seeding.
+Starting REAL WebSockets Server...
+/home/lab/5g_gui/app.py:490: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "exp": datetime.utcnow() + timedelta(minutes=config.SESSION_TIMEOUT_MINUTES)
+/home/lab/5g_gui/app.py:451: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "created_at": datetime.utcnow().isoformat()
+[Websocket] client disconnected: iEJwSxZ13ECWfENaAAAB
+[Websocket] client disconnected: WHjmnMjm4VWfd036AAAF
+[Websocket] client disconnected: E-gwXcXwtRFQpy3cAAAJ
+[Websocket] client disconnected: g4Knpt4XDmCFPbZEAAAD
+[Websocket] client disconnected: WntDfTueeTmfRKbNAAAN
+[Websocket] client disconnected: smHVTfsRMUz5zTIXAAAP
+[Websocket] client disconnected: dGIJbD1Cp6FEkDKJAAAR
+[Websocket] client disconnected: wT-InlZVSenPv5IYAAAT
+[Websocket] client disconnected: xo7rp7Wj0xUCfMWRAAAV
+[Websocket] client disconnected: pmAwt0Kr7nt1_XeCAAAX
+[Websocket] client disconnected: nH3G21KSi08Abn9BAAAZ
+[Websocket] client disconnected: WzcpPC2wqoLq3c08AAAL
+[Websocket] client disconnected: nPZ_9ZYWGcJqcgZqAAAb
+[Websocket] client disconnected: ogV5_Uo2l175qLLvAAAf
+[Websocket] client disconnected: n3iAB1Q_kvWS3bDoAAAH
+[Websocket] client disconnected: tzgmvKoKnY14KBKFAAAh
+[Websocket] client disconnected: o5aF4LQHEo__RmLDAAAl
+[Websocket] client disconnected: EdmK3hea83guUMQUAAAn
+[Websocket] client disconnected: kijeSJV-Hh8cQYMrAAAp
+[Websocket] client disconnected: MgScwumiXPGnDAPcAAAr
+[Websocket] client disconnected: mEuDgDSc-hCQOyijAAAt
+[Websocket] client disconnected: S0VAzSYtUaN6KhU7AAAv
+[Websocket] client disconnected: 6w3HWTa1Kl9fpSL6AAAj
+[Websocket] client disconnected: RU4wUqCrVb1TfP9iAAAx
+[Websocket] client disconnected: hrcPG9v9klhN525hAAAd

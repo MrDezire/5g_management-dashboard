@@ -1,0 +1,42 @@
+{
+    "general": {
+        "date_format": "DD MMM YYYY",
+        "language": "English",
+        "system_name": "IIITDM Kurnool 5G Core",
+        "time_format": "24 Hour (HH:mm:ss)",
+        "timezone": "(UTC+05:30) Asia/Kolkata"
+    },
+    "preferences": {
+        "auto_refresh": true,
+        "compact_mode": false,
+        "confirm_actions": true,
+        "dark_mode": false,
+        "show_hints": true
+    },
+    "monitoring": {
+        "default_view": "Dashboard Overview",
+        "log_retention": "90 Days",
+        "metrics_granularity": "1 Minute",
+        "metrics_retention": "30 Days"
+    },
+    "notifications": {
+        "email": "admin@iiitk.ac.in, noc@iiitk.ac.in",
+        "enabled": true,
+        "types": {
+            "alarms": true,
+            "maintenance": false,
+            "performance": true,
+            "system_events": true
+        }
+    },
+    "ntp": {
+        "enabled": true,
+        "primary_server": "pool.ntp.org",
+        "secondary_server": "time.nist.gov",
+        "sync_interval": "60 Minutes"
+    },
+    "dark_mode": false,
+    "auto_refresh": false,
+    "compact_mode": false,
+    "confirm_actions": false
+}

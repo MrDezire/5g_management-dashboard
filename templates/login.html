@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIITDM Kurnool - 5G Core Network Manager | Login</title>
+    <meta name="description" content="Sign in to access the IIITDM Kurnool 5G Core Network Manager dashboard">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; height: 100vh; display: flex; background: #f0f2f8; }
+
+        .login-container { display: flex; width: 100%; height: 100vh; }
+
+        /* Left Panel - Blue Gradient */
+        .login-left {
+            width: 50%; position: relative; overflow: hidden;
+            background: url('/static/images/loginpagebackground.jpeg') center/cover no-repeat;
+            display: flex; flex-direction: column; justify-content: center; padding: 60px;
+        }
+        .login-left::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(10, 22, 40, 0.7);
+        }
+        .login-left > * { position: relative; z-index: 1; }
+
+        .brand-header { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+        .brand-logo {
+            width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,0.15);
+            display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2); overflow: hidden;
+        }
+        .brand-logo img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+        .brand-logo-text { font-size: 22px; font-weight: 800; color: white; }
+        .brand-info h1 { font-size: 22px; font-weight: 700; color: white; letter-spacing: 1px; }
+        .brand-info p { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+        .brand-divider { width: 40px; height: 3px; background: #3b82f6; border-radius: 2px; margin: 10px 0 30px; }
+
+        .tagline h2 {
+            font-size: 28px; font-weight: 700; color: #38bdf8;
+            line-height: 1.3; margin-bottom: 12px;
+        }
+        .tagline p { font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+        .features-row { display: flex; gap: 24px; margin-top: 40px; flex-wrap: wrap; }
+        .feature-badge {
+            display: flex; align-items: center; gap: 8px;
+            padding: 8px 0; color: rgba(255,255,255,0.8); font-size: 12px;
+        }
+        .feature-icon {
+            width: 36px; height: 36px; border-radius: 50%;
+            border: 1.5px solid rgba(255,255,255,0.3); display: flex;
+            align-items: center; justify-content: center; font-size: 16px;
+        }
+
+        .big-5g {
+            position: absolute; bottom: 40px; left: 60px; font-size: 120px;
+            font-weight: 800; color: rgba(255,255,255,0.06); letter-spacing: 8px;
+        }
+
+        /* Animated particles */
+        .particles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; }
+        .particle {
+            position: absolute; width: 3px; height: 3px; background: rgba(56, 189, 248, 0.4);
+            border-radius: 50%; animation: float-up 8s infinite linear;
+        }
+        @keyframes float-up {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* Right Panel - Login Form */
+        .login-right {
+            width: 50%; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; padding: 60px;
+            background: white;
+        }
+        .login-form-container { width: 100%; max-width: 440px; }
+
+        .lang-select {
+            position: absolute; top: 24px; right: 24px; display: flex;
+            align-items: center; gap: 6px; padding: 8px 16px; border: 1px solid #e2e8f0;
+            border-radius: 20px; background: white; font-size: 13px; color: #374151; cursor: pointer;
+        }
+        .lang-select::before { content: '🌐'; }
+
+        .welcome-title { font-size: 32px; font-weight: 800; color: #111827; margin-bottom: 8px; }
+        .welcome-sub { font-size: 14px; color: #6b7280; margin-bottom: 36px; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 8px; }
+        .input-wrapper {
+            display: flex; align-items: center; border: 1.5px solid #e2e8f0;
+            border-radius: 10px; padding: 0 14px; height: 48px; transition: all 0.2s;
+            background: #fafbfc;
+        }
+        .input-wrapper:focus-within { border-color: #1a3bc2; background: white; box-shadow: 0 0 0 3px rgba(26,59,194,0.1); }
+        .input-icon { font-size: 18px; color: #9ca3af; margin-right: 12px; width: 20px; text-align: center; }
+        .input-wrapper input {
+            flex: 1; border: none; outline: none; font-size: 14px; font-family: 'Inter', sans-serif;
+            background: transparent; color: #111827;
+        }
+        .input-wrapper input::placeholder { color: #9ca3af; }
+        .toggle-password { background: none; border: none; cursor: pointer; font-size: 18px; color: #9ca3af; padding: 4px; }
+
+        .forgot-link {
+            display: block; text-align: right; font-size: 13px; color: #1a3bc2;
+            text-decoration: none; margin-top: 8px; font-weight: 500;
+        }
+        .forgot-link:hover { text-decoration: underline; }
+
+        .login-btn {
+            width: 100%; height: 50px; border: none; border-radius: 10px; cursor: pointer;
+            background: #1a3bc2; color: white; font-size: 15px; font-weight: 600;
+            font-family: 'Inter', sans-serif; display: flex; align-items: center;
+            justify-content: center; gap: 8px; margin-top: 28px; transition: all 0.2s;
+        }
+        .login-btn:hover { background: #1530a3; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,59,194,0.3); }
+        .login-btn:active { transform: translateY(0); }
+        .login-btn.loading { opacity: 0.7; pointer-events: none; }
+
+        .divider { display: flex; align-items: center; gap: 16px; margin: 24px 0; }
+        .divider-line { flex: 1; height: 1px; background: #e2e8f0; }
+        .divider-text { font-size: 13px; color: #9ca3af; }
+
+        .sso-btn {
+            width: 100%; height: 48px; border: 1.5px solid #e2e8f0; border-radius: 10px;
+            background: white; cursor: pointer; font-size: 14px; font-weight: 500;
+            color: #374151; font-family: 'Inter', sans-serif; display: flex;
+            align-items: center; justify-content: center; gap: 8px; transition: all 0.2s;
+        }
+        .sso-btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+        .secure-footer {
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            margin-top: 32px; font-size: 12px; color: #9ca3af;
+        }
+
+        .copyright { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; font-size: 12px; color: #9ca3af; }
+
+        .error-msg {
+            background: #fef2f2; border: 1px solid #fecaca; color: #dc2626;
+            padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px;
+            display: none;
+        }
+
+        @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+        .shake { animation: shake 0.3s ease-in-out; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-left">
+            <div class="particles" id="particles"></div>
+            <div class="brand-header">
+                <div class="brand-logo">
+                    <img src="/static/images/iiitdm_logo.png" alt="IIITDM" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=brand-logo-text>IIITDM</span>';">
+                </div>
+                <div class="brand-logo" style="width:60px;height:60px;">
+                    <img src="/static/images/logo2.png" alt="Logo" style="width:54px;height:54px;" onerror="this.parentElement.style.display='none'">
+                </div>
+                <div class="brand-info">
+                    <h1>IIITDM KURNOOL</h1>
+                    <p>5G Core Network Manager</p>
+                </div>
+            </div>
+            <div class="brand-divider"></div>
+            <div class="tagline">
+                <h2>Intelligent. Reliable.<br>Connected.</h2>
+                <p>Monitor, manage and optimize your 5G Core<br>network in real-time.</p>
+            </div>
+            <div class="features-row">
+                <div class="feature-badge"><div class="feature-icon">📡</div><span>High<br>Performance</span></div>
+                <div class="feature-badge"><div class="feature-icon">📊</div><span>Real-time<br>Monitoring</span></div>
+                <div class="feature-badge"><div class="feature-icon">🛡️</div><span>Secure &<br>Reliable</span></div>
+                <div class="feature-badge"><div class="feature-icon">⚡</div><span>Scalable<br>Architecture</span></div>
+            </div>
+            <div class="big-5g">5G</div>
+        </div>
+        <div class="login-right" style="position:relative;">
+            <div class="lang-select"> English ▾</div>
+            <div class="login-form-container">
+                <h1 class="welcome-title">Welcome Back!</h1>
+                <p class="welcome-sub">Sign in to access your 5G Core Network Manager dashboard.</p>
+                <div class="error-msg" id="errorMsg"></div>
+                <form id="loginForm" onsubmit="return handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input type="text" id="username" placeholder="Enter your username" autocomplete="username" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+                            <button type="button" class="toggle-password" onclick="togglePw()">👁️</button>
+                        </div>
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="login-btn" id="loginBtn">
+                        <span>→</span> Sign In
+                    </button>
+                </form>
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <span class="divider-text">or</span>
+                    <div class="divider-line"></div>
+                </div>
+                <button class="sso-btn">☑️ Sign in with SSO</button>
+                <div class="secure-footer">🛡️ Secure access powered by IIITDM Kurnool</div>
+            </div>
+            <div class="copyright">© 2026 IIITDM Kurnool. All rights reserved.</div>
+        </div>
+    </div>
+    <script>
+        // Create particles
+        const pc = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDelay = Math.random() * 8 + 's';
+            p.style.animationDuration = (6 + Math.random() * 6) + 's';
+            p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+            pc.appendChild(p);
+        }
+        function togglePw() {
+            const p = document.getElementById('password');
+            p.type = p.type === 'password' ? 'text' : 'password';
+        }
+        async function handleLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            const err = document.getElementById('errorMsg');
+            btn.classList.add('loading');
+            btn.innerHTML = '<span class="spinner"></span> Signing in...';
+            err.style.display = 'none';
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        username: document.getElementById('username').value,
+                        password: document.getElementById('password').value
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = '/';
+                } else {
+                    err.textContent = 'Invalid username or password. Please try again.';
+                    err.style.display = 'block';
+                    document.getElementById('loginForm').classList.add('shake');
+                    setTimeout(() => document.getElementById('loginForm').classList.remove('shake'), 300);
+                }
+            } catch (ex) {
+                err.textContent = 'Connection error. Please try again.';
+                err.style.display = 'block';
+            }
+            btn.classList.remove('loading');
+            btn.innerHTML = '<span>→</span> Sign In';
+        }
+    </script>
+</body>
+</html>
